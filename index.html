@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ffb6c1; 
+            --bg-color: #fff5f7; 
+            --card-bg: #ffffff;
+            --text-main: #5d4037;
+            --heart-color: #ff4d6d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding-bottom: 140px;
+        }
+
+        header {
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffe3e8, transparent);
+        }
+
+        header h1 {
+            font-size: 32px;
+            color: var(--heart-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* النجمة السرية */
+        .secret-star {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.6;
+            z-index: 1001;
+            transition: 0.3s;
+        }
+        .secret-star:hover { opacity: 1; transform: scale(1.2); }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            padding: 8px 25px;
+            border-radius: 25px;
+            color: var(--text-main);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .songs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .song-card {
+            background-color: var(--card-bg);
+            border-radius: 28px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.2);
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .cute-cover {
+            background: linear-gradient(135deg, #ffccd5, #fff0f3);
+            height: 120px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .fav-icon {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            font-size: 22px;
+            color: #eee;
+            cursor: pointer;
+        }
+
+        .fav-icon.liked { color: var(--heart-color); }
+
+        /* المشغل */
+        .player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 15px 25px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+            border-radius: 35px 35px 0 0;
+            z-index: 1000;
+        }
+
+        .player-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .controls button {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--text-main);
+            margin: 0 10px;
+        }
+
+        .play-btn {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.6);
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 6px;
+            accent-color: var(--heart-color);
+        }
+
+        /* النافذة المنبثقة للرسالة السرية */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            animation: bounceIn 0.5s;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .modal-content h2 { color: var(--heart-color); margin-bottom: 15px; }
+        .modal-content p { line-height: 1.6; font-size: 18px; }
+        .close-modal {
+            margin-top: 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .songs-container { grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 15px; }
+            .song-card { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="secret-star" onclick="openModal()">✨</div>
+
+    <header>
+        <h1> 💖</h1>
+        <div class="nav-buttons">
+            <button class="nav-btn active" id="btn-all">المكتبة</button>
+            <button class="nav-btn" id="btn-fav">المفضلة ✨</button>
+        </div>
+    </header>
+
+    <main id="songs-list" class="songs-container"></main>
+
+    <div class="player-bar">
+        <div class="player-content">
+            <div style="width: 30%; font-weight: bold;" id="current-title">لحن حنان..</div>
+            <div class="controls">
+                <button id="prev-btn"><i class="fas fa-step-forward"></i></button>
+                <button class="play-btn" id="play-btn"><i class="fas fa-play"></i></button>
+                <button id="next-btn"><i class="fas fa-step-backward"></i></button>
+            </div>
+            <div id="player-fav-btn" style="width: 30%; text-align: left; font-size: 24px; color: #eee; cursor: pointer;">
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+        <div class="progress-container">
+            <span id="current-time">0:00</span>
+            <input type="range" id="progress-bar" value="0">
+            <span id="duration">0:00</span>
+        </div>
+    </div>
+
+    <div id="secretModal" class="modal">
+        <div class="modal-content">
+            <h2>إلى حنان ✨</h2>
+            <p>"حنان، كل هذه الأغاني جميلة، لكنها لا تقارن أبداً برقة وعذوبة صوتكِ. صوتكِ هو اللحن المفضل لقلبي، والوحيد الذي يجعل العالم يبدو أجمل. أحبكِ."</p>
+            <button class="close-modal" onclick="closeModal()">شكراً يا قلبي ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        const songsCount = 10;
+        let songs = [];
+        const icons = ['💖', '🌙', '🧸', '☁️', '🎨', '🎀', '🌸', '🪄', '🐱', '🍫'];
+
+        for (let i = 1; i <= songsCount; i++) {
+            songs.push({
+                id: i,
+                title: `مقطوعة ${i}`,
+                file: `m${i}.mp3`,
+                icon: icons[i-1],
+                isFav: false
+            });
+        }
+
+        let currentIndex = 0;
+        let isPlaying = false;
+        const audio = new Audio();
+        const listEl = document.getElementById('songs-list');
+
+        function render() {
+            listEl.innerHTML = '';
+            const filtered = document.getElementById('btn-fav').classList.contains('active') 
+                             ? songs.filter(s => s.isFav) : songs;
+            
+            filtered.forEach(song => {
+                const div = document.createElement('div');
+                div.className = 'song-card';
+                div.innerHTML = `
+                    <div class="fav-icon ${song.isFav ? 'liked' : ''}" onclick="toggleFav(${song.id}, event)"><i class="fas fa-heart"></i></div>
+                    <div class="cute-cover" onclick="playS(${song.id})">${song.icon}</div>
+                    <div style="font-weight:bold" onclick="playS(${song.id})">${song.title}</div>
+                `;
+                listEl.appendChild(div);
+            });
+        }
+
+        function playS(id) {
+            currentIndex = songs.findIndex(s => s.id === id);
+            audio.src = songs[currentIndex].file;
+            document.getElementById('current-title').innerText = songs[currentIndex].title;
+            audio.play();
+            isPlaying = true;
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('play-btn').innerHTML = isPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+            document.getElementById('player-fav-btn').style.color = songs[currentIndex].isFav ? '#ff4d6d' : '#eee';
+        }
+
+        document.getElementById('play-btn').onclick = () => {
+            if(!audio.src) playS(songs[0].id);
+            else if(isPlaying) { audio.pause(); isPlaying = false; }
+            else { audio.play(); isPlaying = true; }
+            updateUI();
+        };
+
+        document.getElementById('next-btn').onclick = () => playS(songs[(currentIndex + 1) % 10].id);
+        document.getElementById('prev-btn').onclick = () => playS(songs[(currentIndex - 1 + 10) % 10].id);
+
+        audio.ontimeupdate = () => {
+            const p = (audio.currentTime / audio.duration) * 100;
+            document.getElementById('progress-bar').value = p || 0;
+            document.getElementById('current-time').innerText = format(audio.currentTime);
+            document.getElementById('duration').innerText = format(audio.duration || 0);
+        };
+
+        document.getElementById('progress-bar').oninput = (e) => {
+            audio.currentTime = (e.target.value / 100) * audio.duration;
+        };
+
+        function toggleFav(id, e) {
+            e.stopPropagation();
+            const s = songs.find(x => x.id === id);
+            s.isFav = !s.isFav;
+            render();
+            updateUI();
+        }
+
+        function format(s) {
+            const m = Math.floor(s/60);
+            const sec = Math.floor(s%60);
+            return `${m}:${sec<10?'0':''}${sec}`;
+        }
+
+        document.getElementById('btn-all').onclick = function() { this.classList.add('active'); document.getElementById('btn-fav').classList.remove('active'); render(); };
+        document.getElementById('btn-fav').onclick = function() { this.classList.add('active'); document.getElementById('btn-all').classList.remove('active'); render(); };
+
+        function openModal() { document.getElementById('secretModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('secretModal').style.display = 'none'; }
+
+        render();
+    </script>
+</body>
+</html>
